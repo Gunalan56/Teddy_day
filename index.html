@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dhiya My Teddy ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle, #020024, #090979, #000);
+  font-family: 'Comic Sans MS', cursive;
+  color: white;
+  text-align: center;
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  animation: blink 2s infinite;
+}
+@keyframes blink {50%{opacity:0.2;}}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+  0% {transform: translateY(100vh); opacity:1;}
+  100% {transform: translateY(-10vh); opacity:0;}
+}
+
+/* Container */
+.container { margin-top: 50px; }
+
+/* Teddy */
+.teddy {
+  width: 200px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.teddy:hover { transform: scale(1.1); }
+
+/* Kiss / Teddy effect */
+.kiss {
+  position: absolute;
+  font-size: 40px;
+  animation: kiss 2s forwards;
+}
+@keyframes kiss {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Typing */
+#typing {
+  font-size: 35px;
+  color: pink;
+  margin-top: 20px;
+  text-shadow: 0 0 10px red;
+}
+
+/* Gift Box */
+.gift {
+  width: 150px;
+  cursor: pointer;
+  transition: 0.5s;
+}
+.gift.open {
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* Surprise Message */
+.surprise {
+  display: none;
+  font-size: 30px;
+  color: yellow;
+  margin-top: 20px;
+  text-shadow: 0 0 15px red;
+  animation: pop 1s forwards;
+}
+@keyframes pop {
+  from{transform:scale(0); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+/* Love Letter Popup */
+.loveLetter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: pink;
+  color: black;
+  padding: 20px 30px;
+  border-radius: 20px;
+  font-size: 22px;
+  display: none;
+  box-shadow: 0 0 20px red;
+  z-index: 999;
+}
+
+/* Button */
+button {
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: none;
+  background: red;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+button:hover { background: #ff0055; }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 AUTO PLAY MUSIC -->
+<audio id="bgm" loop autoplay muted>
+  <source src="nanbiyae.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+  <h1>Happy Teddy Day My Dhiya 🧸💖</h1>
+
+  <!-- Teddy Image -->
+  <img src="dhiya.png" class="teddy" onclick="teddyClick()">
+
+  <br><br>
+  <button onclick="teddyClick()">Click My Teddy 🐻</button>
+
+  <!-- Typing Text -->
+  <div id="typing"></div>
+
+  <br><br>
+
+  <!-- Gift Box -->
+  <img src="guna.png" class="gift" id="gift" onclick="openGift()">
+
+  <!-- Surprise Message -->
+  <div class="surprise" id="surprise">
+    🎁 Surprise Dhiya!<br>
+    You are my forever teddy 🥺❤️<br>
+    I Love You So Much 💋<br>
+    – Your Guna
+  </div>
+
+  <br>
+  <button onclick="openLetter()">💌 Open My Love Letter</button>
+</div>
+
+<!-- Love Letter Popup -->
+<div class="loveLetter" id="letter">
+  💖 My Dear Dhiya,<br><br>
+  You are my cutest teddy and my happiest place.<br>
+  I miss you so much and love you forever 🥺❤️<br><br>
+  – Your Guna 💋
+</div>
+
+<script>
+// ⭐ Stars Background
+for(let i=0;i<200;i++){
+ let s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"vw";
+ s.style.top=Math.random()*100+"vh";
+ s.style.animationDuration=Math.random()*2+1+"s";
+ document.body.appendChild(s);
+}
+
+// 💞 Floating Hearts
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=Math.random()*20+10+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+// 🔊 Enable sound on first click
+document.body.addEventListener("click", ()=>{
+  let a=document.getElementById("bgm");
+  a.muted=false;
+  a.play();
+});
+
+// ⌨️ Typing Effect
+let text = "I Love You Dhiya ❤️";
+let index = 0;
+function typing(){
+  index = 0;
+  document.getElementById("typing").innerHTML = "";
+  typeLoop();
+}
+function typeLoop(){
+  if(index < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeLoop,100);
+  }
+}
+
+// 💋 Teddy Effect
+function kissEffect(){
+  for(let i=0;i<15;i++){
+    let k=document.createElement("div");
+    k.className="kiss";
+    k.innerHTML="💋";
+    k.style.left=Math.random()*100+"vw";
+    k.style.top=Math.random()*100+"vh";
+    document.body.appendChild(k);
+    setTimeout(()=>k.remove(),2000);
+  }
+}
+
+// 🧸 Teddy Click
+function teddyClick(){
+  typing();
+  kissEffect();
+}
+
+// 🎁 Gift Open
+function openGift(){
+  document.getElementById("gift").classList.add("open");
+  document.getElementById("surprise").style.display="block";
+}
+
+// 💌 Love Letter
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+}
+</script>
+
+</body>
+</html>
